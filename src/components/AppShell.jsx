@@ -17,7 +17,6 @@ import {
   Pin,
   Plus,
   Receipt,
-  RotateCcw,
   Search,
   Settings,
   Terminal,
@@ -38,7 +37,7 @@ const PRIMARY_NAV = [
 
 export function AppShell({ children }) {
   const navigate = useNavigate();
-  const { invoices, resetDemoData } = useLedger();
+  const { invoices } = useLedger();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -145,11 +144,11 @@ export function AppShell({ children }) {
 
           <button
             type="button"
-            onClick={resetDemoData}
+            onClick={() => navigate('/invoices/new')}
             className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#533afd] px-3 py-1 text-[12px] font-semibold text-white transition duration-150 hover:bg-[#675dff]"
           >
-            <RotateCcw className="h-3 w-3" />
-            Reset Demo Data
+            <FilePlus2 className="h-3.5 w-3.5" />
+            New Tax Invoice
           </button>
         </div>
       </div>
